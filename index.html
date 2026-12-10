@@ -207,7 +207,7 @@ button:disabled {
             <line class="staff-line" x1="45" y1="135" x2="855" y2="135"/>
             <line class="staff-line" x1="45" y1="155" x2="855" y2="155"/>
         </g>
-        <text x="-2" y="161" font-size="116" fill="var(--text)" font-family="serif">𝄞</text>
+        <text x="-2" y="171" font-size="116" fill="var(--text)" font-family="serif">𝄞</text>
         <g id="staff-notes"></g>
     </svg>
 </div>
@@ -258,7 +258,7 @@ const NOTES = [
     {name:'C♯4', frequency:277.18, y:175, accidental:'♯'},
     {name:'E4',  frequency:329.63, y:155, accidental:''},
     {name:'E♭5', frequency:622.25, y:85,  accidental:'♭'},
-    {name:'C5',  frequency:523.25, y:105, accidental:''}
+    {name:'C5',  frequency:523.25, y:105, accidental:'♮'}
 ];
 
 const ALL_SITES = [
@@ -318,7 +318,7 @@ function revealNote(index) {
         ? `<line class="ledger-line" x1="${x - 17}" y1="175" x2="${x + 17}" y2="175"/>`
         : '';
 
-    const accidentalY = note.name === 'C♯4' ? y + 14 : y + 6;
+    const accidentalY = note.name === 'C♯4' ? y + 14 : note.name === 'C5' ? y + 10 : y + 6;
     const accidental = note.accidental
         ? `<text x="${x - 27}" y="${accidentalY}" font-size="35" text-anchor="middle" fill="var(--text)">${note.accidental}</text>`
         : '';
